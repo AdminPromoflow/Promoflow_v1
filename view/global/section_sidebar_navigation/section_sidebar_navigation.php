@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../controller/promoflow/admin_access.php';
+try { $sidebarIsAdmin = PromoflowAdminAccess::current() !== null; } catch (Throwable $e) { $sidebarIsAdmin = false; }
 $sidebarCssFile = __DIR__ . '/section_sidebar_navigation.css';
 $sidebarJsFile = __DIR__ . '/section_sidebar_navigation.js';
 $sidebarCurrentPage = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? ''));
@@ -27,6 +29,12 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
   </a>
 
   <nav class="sidebar-left-menu">
+    <?php if ($sidebarIsAdmin): ?>
+    <a class="<?= $sidebarClass('supplier_promotions') ?>" href="../../view/supplier_promotions/index.php" <?= $sidebarCurrentPage === 'supplier_promotions' ? 'aria-current="page"' : '' ?>>
+      <span class="sidebar-item-icon" aria-hidden="true">%</span>
+      <span>Supplier Promotions</span>
+    </a>
+    <?php endif; ?>
     <a class="<?= $sidebarClass('overview') ?>" href="../../view/overview/index.php" <?= $sidebarCurrentPage === 'overview' ? 'aria-current="page"' : '' ?>>
       <span class="sidebar-item-icon" aria-hidden="true">⌂</span>
       <span>Overview</span>

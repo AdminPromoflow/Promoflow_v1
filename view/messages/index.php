@@ -1,3 +1,4 @@
+<?php if (session_status() !== PHP_SESSION_ACTIVE) session_start(); ?>
 <?php
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 if (empty($_SESSION['messages_csrf'])) $_SESSION['messages_csrf'] = bin2hex(random_bytes(32));

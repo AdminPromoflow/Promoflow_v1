@@ -28,6 +28,18 @@ class UserClass
         }
 
         try {
+            if ($data['action'] !== 'requestLogin') {
+                require_once __DIR__ . '/admin_access.php';
+                PromoflowAdminAccess::requireAdmin();
+                if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) {
+                    throw new RuntimeException('A JSON request is required.', 415);
+                }
+                $origin = $_SERVER['HTTP_ORIGIN'] ?? null;
+                $scheme = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http';
+                if ($origin !== null && $origin !== $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '')) {
+                    throw new RuntimeException('Cross-origin requests are not allowed.', 403);
+                }
+            }
             switch ($data['action']) {
                 case 'createUser':
                     $this->createUser($data);
@@ -49,7 +61,8 @@ class UserClass
             }
         } catch (Throwable $exception) {
             error_log('User controller error: ' . $exception->getMessage());
-            $this->respond(['success' => false, 'message' => 'The server could not complete the request.'], 500);
+            $status = in_array($exception->getCode(), [401, 403, 415, 503], true) ? $exception->getCode() : 500;
+            $this->respond(['success' => false, 'message' => $status === 500 ? 'The server could not complete the request.' : $exception->getMessage()], $status);
         }
     }
 

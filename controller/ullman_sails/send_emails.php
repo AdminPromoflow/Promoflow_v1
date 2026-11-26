@@ -11,6 +11,20 @@ use PHPMailer\PHPMailer\Exception;
 
 class EmailSender {
 
+  private function smtpPassword() {
+      // Keep the SMTP credential outside public_html and the source repository.
+      $path = dirname(__DIR__, 3) . '/.ullman-smtp-password';
+      if (!is_readable($path)) {
+          throw new Exception('SMTP password is not configured.');
+      }
+      $password = file_get_contents($path);
+      if ($password === false || rtrim($password, "\r\n") === '') {
+          throw new Exception('SMTP password is not configured.');
+      }
+      return rtrim($password, "\r\n");
+  }
+
+
   public function sendEmailContactUs($data) {
       $contactName = isset($data->contactName) ? $data->contactName : '';
       $contactEmail = isset($data->contactEmail) ? $data->contactEmail : '';
@@ -30,7 +44,7 @@ class EmailSender {
           $mail->Port = 587;
           $mail->SMTPAuth = true;
           $mail->Username = 'admin@promoflow.net';
-          $mail->Password = '32skiff32CI!';
+          $mail->Password = $this->smtpPassword();
           $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
 
           $mail->CharSet = 'UTF-8';
@@ -148,7 +162,7 @@ public function sendCustomizeSailForm($data) {
           Usa aquí tu contraseña actual o, mejor,
           una variable de entorno.
         */
-        $mail->Password = '32skiff32CI!';
+        $mail->Password = $this->smtpPassword();
 
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
 
@@ -325,7 +339,7 @@ Cloth Weight: $clothWeight";
           $mail->Port = 587;
           $mail->SMTPAuth = true;
           $mail->Username = 'admin@promoflow.net';
-          $mail->Password = '32skiff32CI!';
+          $mail->Password = $this->smtpPassword();
           $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
 
           $mail->CharSet = 'UTF-8';
@@ -463,7 +477,7 @@ Cloth Weight: $clothWeight";
           $mail->Port = 587;
           $mail->SMTPAuth = true;
           $mail->Username = 'admin@promoflow.net';
-          $mail->Password = '32skiff32CI!';
+          $mail->Password = $this->smtpPassword();
           $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
 
           $mail->CharSet = 'UTF-8';
@@ -603,7 +617,7 @@ Cloth Weight: $clothWeight";
           $mail->Port = 587;
           $mail->SMTPAuth = true;
           $mail->Username = 'admin@promoflow.net';
-          $mail->Password = '32skiff32CI!';
+          $mail->Password = $this->smtpPassword();
           $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
 
           $mail->CharSet = 'UTF-8';
