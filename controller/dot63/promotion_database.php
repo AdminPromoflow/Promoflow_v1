@@ -3,8 +3,20 @@
 function promotionAppRoot(): string
 {
     $configured = trim((string)getenv('DOT63_APP_ROOT'));
-    $parent = dirname(__DIR__, 3);
-    $candidates = $configured !== '' ? [$configured] : [$parent . '/Dot63_v1', $parent . '/dot63'];
+    return promotionResolveAppRoot(dirname(__DIR__, 2), $configured);
+}
+
+function promotionResolveAppRoot(string $promoflowRoot, string $configured = ''): string
+{
+    $parent = dirname($promoflowRoot);
+    // Hostinger serves Promo Flow from public_html and Dot63 from public_html/dot63.
+    // Local XAMPP checkouts normally sit beside each other instead.
+    $candidates = $configured !== '' ? [$configured] : [
+        $promoflowRoot . '/dot63',
+        $promoflowRoot . '/Dot63_v1',
+        $parent . '/Dot63_v1',
+        $parent . '/dot63',
+    ];
     foreach ($candidates as $root) {
         if (!is_file($root . '/model/supplier_promotions.php')) continue;
         return $root;
