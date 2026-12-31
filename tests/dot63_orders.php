@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit;
+// Also run on PHP 8 with -d disable_functions=str_contains to cover the PHP 7.4 host.
 require_once __DIR__ . '/../controller/dot63/promotion_database.php';
 require_once promotionAppRoot() . '/model/supplier_orders.php';
 require_once promotionAppRoot() . '/model/delivery_options.php';
@@ -44,7 +45,7 @@ checkOrders($proof['jobs'][0]['delivery_time_days'] === null && !$proof['promoti
 checkOrders(array_column($proof['jobs'], 'job_id') === [10,11,12], 'Mixed order is missing jobs');
 checkOrders(array_column($proof['jobs'][0]['options'], 'name') === ['Original blue','XL'], 'Option snapshot or fallback');
 checkOrders($proof['jobs'][0]['notes'] === 'Proof required' && $proof['jobs'][1]['options'] === [], 'Notes or empty job');
-checkOrders(!str_contains(json_encode($proof),'other.pdf') && !Dot63Orders::artworkPath($db, promotionAppRoot(), 1, 10), 'Cross-job file exposed');
+checkOrders(strpos(json_encode($proof),'other.pdf') === false && !Dot63Orders::artworkPath($db, promotionAppRoot(), 1, 10), 'Cross-job file exposed');
 foreach ([2, 5, 999] as $id) {
     try {
         Dot63Orders::proofDetails($db, $id);
@@ -85,7 +86,7 @@ $db->exec("UPDATE orders SET currency='GBP', subtotal=80, shipping_total=5, disc
     INSERT INTO jobs (job_id,order_id,status,quantity,delivery_time_days)
         VALUES (201,16,'in_production',2,3), (202,16,'pending_proof',5,NULL);
     INSERT INTO job_details (job_id,variation_id,name,quantity,price,image) VALUES
-        (116,1,'Navy',1,60,'uploads/navy.jpg'),(116,2,'XL',1,0,'../../private.jpg'),
+        (116,1,'Navy',1,60,'uploads/navy.jpg'),(116,2,'XL',1,0,'uploads/../private.jpg'),
         (201,1,'Sky',2,10,NULL), (202,999,'Discontinued option',1,0,NULL);
     UPDATE variations SET delivery_time_days=7 WHERE variation_id=1");
 $detail = Dot63Orders::proofDetails($db, 16);

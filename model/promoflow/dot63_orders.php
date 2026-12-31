@@ -100,7 +100,7 @@ final class Dot63Orders
         foreach ($candidates as $candidate) {
             $path = ltrim(trim((string)$candidate), '/');
             if (preg_match('~^(?:controller/)?((?:views/)?uploads/[a-zA-Z0-9_ ./-]+\.(?:png|jpe?g|webp|gif))$~iD', $path, $match)
-                && !str_contains($path, '..')) return 'controller/' . $match[1];
+                && strpos($path, '..') === false) return 'controller/' . $match[1];
         }
         return null;
     }
