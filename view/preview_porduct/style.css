@@ -1,15 +1,25 @@
-/* Promoflow page shell; product styling is shared with the customer preview. */
-*, *::before, *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-body.body_product_review {
-  font: 16px "Poppins", system-ui, sans-serif;
-  padding: 1rem;
-  background: #fafafa;
+/* Keep the Dot63 preview's light palette and reset inside the product pane. */
+.body_product_review .user-manager-content {
+  color-scheme: light;
   color: #18212f;
 }
-.body_product_review > .header_menu {
-  position: relative;
+:where(.body_product_review .user-manager-content) * {
+  margin: 0;
+  padding: 0;
+}
+.body_product_review #preview_app {
+  min-height: var(--workspace-height);
+  padding: clamp(12px, 2cqi, 28px);
+  border-radius: 18px;
+}
+/* The available width changes when the dashboard navigation opens. */
+@container (max-width: 1230px) {
+  #preview_app .preview-layout { grid-template-columns: minmax(290px, .85fr) minmax(470px, 1.25fr); }
+  #preview_app .preview-sidebar { position: static; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #preview_app .preview-toolbar { flex-wrap: wrap; }
+  #preview_app .preview-actions { flex-wrap: wrap; }
+}
+@container (max-width: 850px) {
+  #preview_app .preview-layout, #preview_app .preview-sidebar { grid-template-columns: minmax(0, 1fr); }
+  #preview_app .preview-gallery-card { position: static; }
 }

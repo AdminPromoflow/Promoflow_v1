@@ -1,13 +1,13 @@
 /* =========================
    Dashboard navigation
 ========================= */
-body.doc63-workspace { overflow-x: clip; --workspace-height: calc(100dvh - 148px); }
-.doc63-workspace .header_menu { position: relative; top: auto; }
-.doc63-workspace .sidebar-open { background: #20344c; }
-.doc63-workspace:has(.side-close) .title_menu { margin-left: 60px; }
+body.body-user-manager { overflow-x: clip; --workspace-height: calc(100dvh - 148px); }
+.body-user-manager .header_menu { position: relative; top: auto; }
+.body-user-manager .sidebar-open { background: #20344c; }
+.body-user-manager:has(.side-close) .title_menu { margin-left: 60px; }
 .doc63-workspace .user-manager-content { flex: 1 1 0; container-type: inline-size; }
 @media (min-width: 901px) {
-  .doc63-workspace .section-sidebar-navigation { height: max(360px, var(--workspace-height)); }
+  .body-user-manager .section-sidebar-navigation { height: max(360px, var(--workspace-height)); }
 }
 
 .section-sidebar-navigation{
@@ -56,18 +56,17 @@ body.doc63-workspace { overflow-x: clip; --workspace-height: calc(100dvh - 148px
   pointer-events: auto;
 }
 
-/* Estado CLOSE */
-.section-sidebar-navigation.side-close{
-  transform: translateX(-110%);
-  opacity: 0;
-  flex-basis: 0;
-  width: 0;
-  overflow: hidden;
-  transition: .5s;
-  pointer-events: none;
-  padding-left: 0;
-  padding-right: 0;
-  border-width: 0;
+/* Only the desktop panel needs to give its space back to the content. */
+@media (min-width: 901px) {
+  .section-sidebar-navigation.side-close{
+    flex-basis: 0;
+    width: 0;
+    overflow: hidden;
+    transition: .5s;
+    padding-left: 0;
+    padding-right: 0;
+    border-width: 0;
+  }
 }
 
 /* Close (top-right) */

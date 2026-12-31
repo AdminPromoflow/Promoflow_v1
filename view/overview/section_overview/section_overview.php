@@ -2,7 +2,6 @@
 
 <section class="section-overview">
 
-  <?php include "../../view/global/section_sidebar_navigation/section_sidebar_navigation.php" ?>
   <div class="section-overview-responsive">
     <header class="section-overview-header">
       <h1>Operations Dashboard</h1>

@@ -5,7 +5,10 @@ $sidebarViewBase = htmlspecialchars(($promoflowBase ?? '../..') . '/view', ENT_Q
 $sidebarCssFile = __DIR__ . '/section_sidebar_navigation.css';
 $sidebarJsFile = __DIR__ . '/section_sidebar_navigation.js';
 $sidebarCurrentPage = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? ''));
-if ($sidebarCurrentPage === 'manufacturer_orders') $sidebarCurrentPage = 'orders';
+if (in_array($sidebarCurrentPage, ['manufacturer_orders', 'order_W3P', 'order_lanyards4you'], true)) {
+    $sidebarCurrentPage = 'orders';
+}
+if ($sidebarCurrentPage === 'preview_porduct') $sidebarCurrentPage = 'approvals';
 $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string {
     return 'sidebar-left-menu-item' . ($sidebarCurrentPage === $page ? ' is-active' : '');
 };
@@ -53,7 +56,7 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
           Manufacturers
         </a>
         <?php endif; ?>
-        <a class="sidebar-left-menu-item" href="<?= $sidebarViewBase ?>/overview/index.php#dot63-approval-count" data-approvals>
+        <a class="<?= $sidebarClass('approvals') ?>" href="<?= $sidebarViewBase ?>/overview/index.php#dot63-approval-count" data-approvals <?= $sidebarCurrentPage === 'approvals' ? 'aria-current="location"' : '' ?>>
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
           Approvals
         </a>

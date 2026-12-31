@@ -32,6 +32,7 @@
 
 .section-overview-responsive{
   position: relative;
+  min-width: 0;
   width: 100%;
   display: flex;
   transition: .5s;

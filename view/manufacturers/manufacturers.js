@@ -183,8 +183,5 @@
   byId('remove-maker').onclick = () => commit(true);
   form.onsubmit = e => {e.preventDefault(); commit(false);};
   form.onkeydown = e => {if (e.key==='Enter' && e.target.type==='search') e.preventDefault();};
-  if (matchMedia('(max-width: 900px)').matches) {
-    document.addEventListener('DOMContentLoaded', () => byId('sidebar-close').click());
-  }
   directory();
 })();

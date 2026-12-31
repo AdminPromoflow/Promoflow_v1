@@ -9,11 +9,9 @@ class SideNavigation {
     this.btnOpen.addEventListener("click", () => this.open());
     this.btnClose.addEventListener("click", () => this.close());
 
-    if (this.sidebar.closest(".doc63-workspace")) {
-      const compact = matchMedia("(max-width: 900px)");
-      if (compact.matches) this.close();
-      compact.addEventListener("change", () => compact.matches ? this.close() : this.open());
-    }
+    const compact = matchMedia("(max-width: 900px)");
+    if (compact.matches) this.close();
+    compact.addEventListener("change", () => compact.matches ? this.close() : this.open());
 
     const notice = document.getElementById("sidebar-construction");
     this.sidebar.querySelectorAll("[data-sidebar-placeholder]").forEach((item) => {
@@ -36,10 +34,13 @@ class SideNavigation {
         other.removeAttribute("aria-current");
         if (inApprovals) {
           approvals.closest("details").open = true;
-          if (matchMedia("(max-width: 900px)").matches) this.close();
+          if (compact.matches) this.close();
         }
       };
       window.addEventListener("hashchange", updateLocation);
+      approvals.addEventListener("click", () => {
+        if (compact.matches && location.hash === approvals.hash) this.close();
+      });
       updateLocation();
     }
   }

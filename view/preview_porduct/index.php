@@ -4,7 +4,6 @@ if (($_SESSION['is_logged'] ?? false) !== true || empty($_SESSION['user_email'])
     header('Location: ../../view/login/index.php');
     exit;
 }
-session_write_close();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -15,11 +14,18 @@ session_write_close();
   <title>Product review | Promoflow</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../user_manager/style.css?v=<?= filemtime(__DIR__ . '/../user_manager/style.css') ?>">
   <link rel="stylesheet" href="./style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">
 </head>
-<body class="body_product_review">
+<body class="body-user-manager doc63-workspace body_product_review">
   <?php require __DIR__ . '/../global/menu/menu.php'; ?>
-  <?php require __DIR__ . '/preview_porduct/preview.php'; ?>
+  <div class="user-manager-shell">
+    <?php require __DIR__ . '/../global/section_sidebar_navigation/section_sidebar_navigation.php'; ?>
+    <?php session_write_close(); ?>
+    <div class="user-manager-content">
+      <?php require __DIR__ . '/preview_porduct/preview.php'; ?>
+    </div>
+  </div>
 </body>
 </html>

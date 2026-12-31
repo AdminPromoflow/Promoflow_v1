@@ -32,6 +32,13 @@ button, input{ font: inherit; }
   min-width: 0;
 }
 
+.legacy-orders {
+  color-scheme: light;
+  color: #18212f;
+}
+
+.legacy-orders .container_order > h2 { font-size: clamp(1.5rem, 2vw, 2.2rem); }
+
 .user-manager-page-header{
   margin-bottom: 14px;
   padding: 20px 22px;
