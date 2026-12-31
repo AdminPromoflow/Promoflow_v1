@@ -14,15 +14,23 @@ try {
     if (!is_array($input)) throw new InvalidArgumentException('Invalid request.', 400);
     PromoflowAdminAccess::csrf($input);
     session_write_close();
-    if (!is_string($input['stage'] ?? null) || !is_int($input['page'] ?? null)) {
+    $root = promotionAppRoot();
+    require_once $root . '/model/supplier_orders.php';
+    if (($input['action'] ?? 'list') === 'proof') {
+        if (!is_int($input['order_id'] ?? null) || $input['order_id'] < 1) {
+            throw new InvalidArgumentException('Invalid order number.', 422);
+        }
+        require_once $root . '/model/delivery_options.php';
+        $result = ['order' => Dot63Orders::proofDetails(promotionDatabase(), $input['order_id'])];
+    } elseif (($input['action'] ?? 'list') === 'list' && is_string($input['stage'] ?? null) && is_int($input['page'] ?? null)) {
+        $result = Dot63Orders::byStage(promotionDatabase(), $input['stage'], $input['page']);
+    } else {
         throw new InvalidArgumentException('Invalid order filter.', 422);
     }
-    require_once promotionAppRoot() . '/model/supplier_orders.php';
-    $result = Dot63Orders::byStage(promotionDatabase(), $input['stage'], $input['page']);
     echo json_encode(['success' => true] + $result, JSON_INVALID_UTF8_SUBSTITUTE);
 } catch (Throwable $error) {
     $code = $error->getCode();
-    if ($error instanceof PDOException || !in_array($code, [400, 403, 405, 419, 422], true)) {
+    if ($error instanceof PDOException || !in_array($code, [400, 403, 404, 405, 419, 422], true)) {
         error_log('DOC 63 orders: ' . get_class($error) . ' at ' . basename($error->getFile()) . ':' . $error->getLine());
         $code = 503;
     }

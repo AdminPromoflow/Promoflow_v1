@@ -8,6 +8,7 @@ header('Cache-Control: no-store');
 try {
     PromoflowAdminAccess::requireAdmin();
     $csrf = PromoflowAdminAccess::token();
+    $dotBase = rtrim(getenv('DOT63_ASSET_BASE') ?: (strpos(__DIR__, '/Applications/XAMPP/') === 0 ? '/Dot63_v1' : '/dot63'), '/');
 } catch (Throwable $error) {
     if ($error->getCode() === 401) { header('Location: ../login/index.php'); exit; }
     if ($error->getCode() === 403) { http_response_code(403); exit('Administrator access required.'); }
@@ -30,7 +31,8 @@ try {
 <?php require __DIR__ . '/../global/menu/menu.php'; ?>
 <div class="user-manager-shell">
   <?php require __DIR__ . '/../global/section_sidebar_navigation/section_sidebar_navigation.php'; ?>
-  <main class="user-manager-content" id="doc63-orders" data-token="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+  <main class="user-manager-content" id="doc63-orders" data-token="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>"
+        data-dot-base="<?= htmlspecialchars($dotBase, ENT_QUOTES, 'UTF-8') ?>">
     <header class="orders-heading">
       <div><small>DOC 63</small><h1>Orders</h1></div>
       <button type="button" id="orders-refresh">
