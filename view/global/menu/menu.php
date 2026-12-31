@@ -1,13 +1,10 @@
 <?php
 $menuViewBase = htmlspecialchars(($promoflowBase ?? '../..') . '/view', ENT_QUOTES, 'UTF-8');
-$cssFile = __DIR__ . '/menu.css';
-$jsFile  = __DIR__ . '/menu.js';
-
-$cssTime = file_exists($cssFile) ? filemtime($cssFile) : time();
-$jsTime  = file_exists($jsFile)  ? filemtime($jsFile)  : time();
+$menuCssVersion = substr(hash_file('sha256', __DIR__ . '/menu.css'), 0, 12);
+$menuJsVersion = substr(hash_file('sha256', __DIR__ . '/menu.js'), 0, 12);
 ?>
 
-<link rel="stylesheet" href="<?= $menuViewBase ?>/global/menu/menu.css?v=<?= $cssTime ?>">
+<link rel="stylesheet" href="<?= $menuViewBase ?>/global/menu/menu.css?v=<?= $menuCssVersion ?>">
 
 <!-- ===== HEADER PRINCIPAL DE LA PÁGINA ===== -->
 <header class="header_menu">
@@ -40,4 +37,4 @@ $jsTime  = file_exists($jsFile)  ? filemtime($jsFile)  : time();
 <p id="cache-refresh-status" class="cache-refresh-status" role="status" aria-live="polite" hidden></p>
 
 <!-- load menu.js with cache busting -->
-<script src="<?= $menuViewBase ?>/global/menu/menu.js?v=<?= $jsTime ?>" defer></script>
+<script src="<?= $menuViewBase ?>/global/menu/menu.js?v=<?= $menuJsVersion ?>" defer></script>

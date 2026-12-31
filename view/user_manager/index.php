@@ -13,10 +13,10 @@
 </head>
 
 <body class="body-user-manager">
-  <?php include "../../view/global/menu/menu.php"; ?>
+  <?php require __DIR__ . '/../global/menu/menu.php'; ?>
 
   <main class="user-manager-shell">
-    <?php include "../../view/global/section_sidebar_navigation/section_sidebar_navigation.php"; ?>
+    <?php require __DIR__ . '/../global/section_sidebar_navigation/section_sidebar_navigation.php'; ?>
 
     <div class="user-manager-content">
       <header class="user-manager-page-header">
@@ -27,7 +27,7 @@
         </div>
       </header>
 
-      <?php include "../../view/user_manager/user_manager/user_manager.php"; ?>
+      <?php require __DIR__ . '/user_manager/user_manager.php'; ?>
     </div>
   </main>
 </body>

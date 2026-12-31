@@ -2,8 +2,9 @@
 require_once __DIR__ . '/../../../controller/promoflow/admin_access.php';
 try { $sidebarIsAdmin = PromoflowAdminAccess::current() !== null; } catch (Throwable $e) { $sidebarIsAdmin = false; }
 $sidebarViewBase = htmlspecialchars(($promoflowBase ?? '../..') . '/view', ENT_QUOTES, 'UTF-8');
-$sidebarCssFile = __DIR__ . '/section_sidebar_navigation.css';
-$sidebarJsFile = __DIR__ . '/section_sidebar_navigation.js';
+// Deployments may preserve file timestamps. Version the assets by their contents.
+$sidebarCssVersion = substr(hash_file('sha256', __DIR__ . '/section_sidebar_navigation.css'), 0, 12);
+$sidebarJsVersion = substr(hash_file('sha256', __DIR__ . '/section_sidebar_navigation.js'), 0, 12);
 $sidebarCurrentPage = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? ''));
 if ($sidebarCurrentPage === 'manufacturer_orders') $sidebarCurrentPage = 'orders';
 if ($sidebarCurrentPage === 'preview_porduct') $sidebarCurrentPage = 'approvals';
@@ -13,7 +14,7 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
 };
 ?>
 
-<link rel="stylesheet" href="<?= $sidebarViewBase ?>/global/section_sidebar_navigation/section_sidebar_navigation.css?v=<?= file_exists($sidebarCssFile) ? filemtime($sidebarCssFile) : time() ?>">
+<link rel="stylesheet" href="<?= $sidebarViewBase ?>/global/section_sidebar_navigation/section_sidebar_navigation.css?v=<?= $sidebarCssVersion ?>">
 
 <button id="sidebar-open" class="sidebar-open is-hidden" type="button" aria-label="Open navigation" aria-controls="dashboard-sidebar" aria-expanded="true">
   <img src="<?= $sidebarViewBase ?>/global/section_sidebar_navigation/img/menu.png" alt="">
@@ -132,4 +133,4 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
   <form method="dialog"><button type="submit" autofocus>OK</button></form>
 </dialog>
 
-<script src="<?= $sidebarViewBase ?>/global/section_sidebar_navigation/section_sidebar_navigation.js?v=<?= file_exists($sidebarJsFile) ? filemtime($sidebarJsFile) : time() ?>" defer></script>
+<script src="<?= $sidebarViewBase ?>/global/section_sidebar_navigation/section_sidebar_navigation.js?v=<?= $sidebarJsVersion ?>" defer></script>

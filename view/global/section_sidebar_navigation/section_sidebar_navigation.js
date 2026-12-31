@@ -19,14 +19,21 @@ class SideNavigation {
     });
 
     const compact = matchMedia("(max-width: 900px)");
+    const updateSize = () => compact.matches ? this.close() : this.open();
     if (compact.matches) this.close();
-    compact.addEventListener("change", () => compact.matches ? this.close() : this.open());
+    this.sidebar.dataset.ready = "true";
+    if (compact.addEventListener) compact.addEventListener("change", updateSize);
+    else compact.addListener(updateSize);
 
     const notice = document.getElementById("sidebar-construction");
     this.sidebar.querySelectorAll("[data-sidebar-placeholder]").forEach((item) => {
       item.addEventListener("click", () => {
-        notice.querySelector("h2").textContent = item.dataset.sidebarPlaceholder;
-        notice.showModal();
+        if (notice && typeof notice.showModal === "function") {
+          notice.querySelector("h2").textContent = item.dataset.sidebarPlaceholder;
+          notice.showModal();
+        } else {
+          window.alert(item.dataset.sidebarPlaceholder + " — Under construction");
+        }
       });
     });
 
@@ -53,6 +60,10 @@ class SideNavigation {
       updateLocation();
     }
 
+    if (!compact.matches) this.showCurrentLink();
+  }
+
+  showCurrentLink() {
     const active = this.sidebar.querySelector("[aria-current]");
     const nav = this.sidebar.querySelector(".sidebar-left-menu");
     if (active && nav) {
@@ -67,6 +78,7 @@ class SideNavigation {
     this.sidebar.classList.remove("side-close");
     this.btnOpen.classList.add("is-hidden");
     this.btnOpen.setAttribute("aria-expanded", "true");
+    this.showCurrentLink();
   }
 
   close() {
@@ -78,4 +90,9 @@ class SideNavigation {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => new SideNavigation());
+// A deferred or optimised script may run after DOMContentLoaded.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => new SideNavigation(), { once: true });
+} else {
+  new SideNavigation();
+}
