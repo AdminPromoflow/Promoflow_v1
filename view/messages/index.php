@@ -4,14 +4,14 @@ header('Cache-Control: no-store');
 if (empty($_SESSION['messages_csrf'])) $_SESSION['messages_csrf'] = bin2hex(random_bytes(32));
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="description" content="Promoflow - Diseño de páginas web y ecommerce en Colombia" />
+  <meta name="description" content="Manage messages in PromoFlow." />
   <meta name="author" content="Promoflow" />
-  <meta name="keywords" content="páginas web, diseño web, emprendedores, ecommerce, Colombia" />
+  <meta name="keywords" content="PromoFlow, orders, approvals, messages" />
   <title>Messages | Promoflow</title>
   <meta name="messages-csrf" content="<?= htmlspecialchars($_SESSION['messages_csrf'], ENT_QUOTES, 'UTF-8') ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -6,7 +6,7 @@ $menuJsVersion = substr(hash_file('sha256', __DIR__ . '/menu.js'), 0, 12);
 
 <link rel="stylesheet" href="<?= $menuViewBase ?>/global/menu/menu.css?v=<?= $menuCssVersion ?>">
 
-<!-- ===== HEADER PRINCIPAL DE LA PÁGINA ===== -->
+<!-- ===== PAGE HEADER ===== -->
 <header class="header_menu">
   <div class="title_menu">
     <h1>Promoflow</h1>
@@ -17,7 +17,7 @@ $menuJsVersion = substr(hash_file('sha256', __DIR__ . '/menu.js'), 0, 12);
   </div>
 </header>
 
-<!-- ===== MENÚ MÓVIL ===== -->
+<!-- ===== MOBILE MENU ===== -->
 <nav class="movil_menu" aria-label="Main menu">
   <input type="checkbox" id="toggle-menu" hidden>
 
@@ -28,8 +28,8 @@ $menuJsVersion = substr(hash_file('sha256', __DIR__ . '/menu.js'), 0, 12);
   <h2>Menu</h2>
 
   <ul>
-    <li><a href="<?= $menuViewBase ?>/user_manager/index.php">User manager</a></li>
-    <li><button type="button" class="menu-cache-button" data-clear-cache title="Actualiza los archivos y datos de esta página sin cerrar sesión.">Limpiar caché</button></li>
+    <li><a href="<?= $menuViewBase ?>/user_manager/index.php">User Manager</a></li>
+    <li><button type="button" class="menu-cache-button" data-clear-cache title="Refresh this page and its files without signing out.">Clean cache</button></li>
     <li id="logout"><a href="#" role="button">Logout</a></li>
   </ul>
 </nav>

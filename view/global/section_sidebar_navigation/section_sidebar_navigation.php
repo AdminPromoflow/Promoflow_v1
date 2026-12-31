@@ -3,8 +3,8 @@ require_once __DIR__ . '/../../../controller/promoflow/admin_access.php';
 try { $sidebarIsAdmin = PromoflowAdminAccess::current() !== null; } catch (Throwable $e) { $sidebarIsAdmin = false; }
 $sidebarViewBase = htmlspecialchars(($promoflowBase ?? '../..') . '/view', ENT_QUOTES, 'UTF-8');
 // Deployments may preserve file timestamps. Version the assets by their contents.
-$sidebarCssVersion = substr(hash_file('sha256', __DIR__ . '/section_sidebar_navigation.css'), 0, 12);
-$sidebarJsVersion = substr(hash_file('sha256', __DIR__ . '/section_sidebar_navigation.js'), 0, 12);
+$sidebarCssVersion = substr(hash_file('sha256', __DIR__ . '/section_sidebar_navigation.css'), 0, 16);
+$sidebarJsVersion = substr(hash_file('sha256', __DIR__ . '/section_sidebar_navigation.js'), 0, 16);
 $sidebarCurrentPage = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? ''));
 if ($sidebarCurrentPage === 'manufacturer_orders') $sidebarCurrentPage = 'orders';
 if ($sidebarCurrentPage === 'preview_porduct') $sidebarCurrentPage = 'approvals';
@@ -115,9 +115,9 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
     </details>
 
     <div class="sidebar-tools">
-      <button class="sidebar-left-menu-item" type="button" data-clear-cache title="Actualiza los archivos y datos de esta página sin cerrar sesión.">
+      <button class="sidebar-left-menu-item" type="button" data-clear-cache title="Refresh this page and its files without signing out.">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>
-        Limpiar caché
+        Clean cache
       </button>
       <button class="sidebar-left-menu-item" type="button" data-logout>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6m4-13 5 5-5 5M8 12h11"/></svg>

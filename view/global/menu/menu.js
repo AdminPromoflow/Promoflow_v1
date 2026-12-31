@@ -78,7 +78,7 @@ const menu = new Menu();
       sessionStorage.removeItem(storageKey);
       page.searchParams.delete('_pf_refresh');
       history.replaceState(history.state, '', page.href);
-      show(result.partial ? 'Página recargada. Algunos archivos no se pudieron actualizar; puedes volver a intentarlo.' : 'Caché actualizada. Los datos se han recargado.', result.partial);
+      show(result.partial ? 'Page reloaded. Some files could not be refreshed. Please try again.' : 'Cache refreshed. Page data reloaded.', result.partial);
       setTimeout(() => { status.hidden = true; }, 8000);
     }
   } catch { /* Cache refresh also works when browser storage is unavailable. */ }
@@ -88,16 +88,17 @@ const menu = new Menu();
     if (busy) return;
     busy = true;
     buttons.forEach(item => { item.disabled = true; item.setAttribute('aria-busy', 'true'); });
-    show('Limpiando caché y actualizando la página…');
+    show('Clearing the cache and refreshing the page…');
     const abort = new AbortController();
     const timeout = setTimeout(() => abort.abort(), 20000);
+    let failureMessage = 'Could not clear the cache. Please try again.';
     try {
       const response = await fetch(new URL('controller/promoflow/clear_cache.php', promoFlowRoot).href, {
         method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: abort.signal,
         headers: { 'X-Promoflow-Cache-Refresh': '1' }
       });
-      if (response.status === 401) throw new Error('Inicia sesión de nuevo para limpiar la caché.');
-      if (!response.ok || !(await response.json()).success) throw new Error('No se pudo limpiar la caché. Vuelve a intentarlo.');
+      if (response.status === 401) failureMessage = 'Sign in again to clear the cache.';
+      if (!response.ok || !(await response.json()).success) throw new Error(failureMessage);
 
       // Safari fallback: reload the page's static assets from the network and update
       // their HTTP cache entries, including fonts and CSS dependencies already loaded.
@@ -123,7 +124,7 @@ const menu = new Menu();
       try { sessionStorage.setItem(storageKey, JSON.stringify({ id, partial: results.some(item => item.status === 'rejected') })); } catch { /* Optional success message. */ }
       location.replace(target.href);
     } catch (error) {
-      show(error.name === 'AbortError' ? 'La actualización tardó demasiado. Comprueba la conexión e inténtalo de nuevo.' : error.message, true);
+      show(error.name === 'AbortError' ? 'The refresh timed out. Check your connection and try again.' : failureMessage, true);
       busy = false;
       buttons.forEach(item => { item.disabled = false; item.removeAttribute('aria-busy'); });
     } finally {

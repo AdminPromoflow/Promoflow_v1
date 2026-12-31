@@ -43,7 +43,7 @@ class ControllerOrdersLanyards4You {
     // Limita el alcance a la orden (Nivel 1) donde se dio clic
     const root = btn.closest('.inner-accordion.accordion-level-1');
     if (!root) {
-      alert('No se encontró el contenedor de la orden.');
+      alert('Could not find the order form.');
       return;
     }
 
@@ -52,7 +52,7 @@ class ControllerOrdersLanyards4You {
     try {
       console.log(JSON.stringify(data, null, 2));
     } catch {
-      alert('No se pudo serializar el JSON.');
+      alert('Could not convert the order to JSON.');
     }
   }
 
@@ -180,12 +180,12 @@ class ControllerOrdersLanyards4You {
           this.orders = result.orders;
           this.renderOrders(this.orders);
         } else {
-          alert(result?.message || "No fue posible cargar los pedidos.");
+          alert(result?.message || "Could not load the orders.");
         }
       })
       .catch(error => {
         console.error("Error:", error);
-        alert("Hubo un problema al solicitar los pedidos.");
+        alert("Could not retrieve the orders. Please try again.");
       });
   }
 
@@ -198,7 +198,7 @@ class ControllerOrdersLanyards4You {
 
     container.innerHTML = `
       <h2>Production Orders</h2>
-      ${list || `<p class="muted">No hay órdenes para mostrar.</p>`}
+      ${list || `<p class="muted">No orders to display.</p>`}
     `;
   }
 
@@ -269,7 +269,7 @@ class ControllerOrdersLanyards4You {
           <span class="inner-arrow arrow-level-2">&#9660;</span>
         </div>
         <div class="inner-accordion_content content-level-2" hidden>
-          ${jobs.length ? jobs.map((j, jIndex) => this.#renderJobLevel3(j, oIndex, jIndex)).join("") : `<p class="muted">Sin trabajos.</p>`}
+          ${jobs.length ? jobs.map((j, jIndex) => this.#renderJobLevel3(j, oIndex, jIndex)).join("") : `<p class="muted">No jobs.</p>`}
         </div>
       </div>
     `;
@@ -336,7 +336,7 @@ class ControllerOrdersLanyards4You {
         ${this.#fg(this.#id('user-id', uid), 'User ID', user.idUser, {scope:'user', oindex:oIndex, field:'idUser'})}
         ${this.#fg(this.#id('user-category', uid), 'Category', user.signup_category, {scope:'user', oindex:oIndex, field:'signup_category'})}
       </div>
-    ` : `<p class="muted">Sin información de usuario.</p>`;
+    ` : `<p class="muted">No user information available.</p>`;
 
     const addrs = Array.isArray(user?.addresses) ? user.addresses : [];
     const addrHTML = addrs.length
@@ -367,7 +367,7 @@ class ControllerOrdersLanyards4You {
             </div>
           `;
         }).join("")
-      : `<p class="muted">Sin direcciones.</p>`;
+      : `<p class="muted">No addresses.</p>`;
 
     const addressesAcc = `
       <div class="inner-accordion accordion-level-3">
@@ -400,7 +400,7 @@ class ControllerOrdersLanyards4You {
     const baseId = this.#id('job-description', oIndex, jIndex);
 
     if (!desc || typeof desc !== "string" || !desc.trim()) {
-      return this.#fg(baseId, 'Description', 'Sin descripción', {scope:'job', oindex:oIndex, jindex:jIndex, field:'description'});
+      return this.#fg(baseId, 'Description', 'No description', {scope:'job', oindex:oIndex, jindex:jIndex, field:'description'});
     }
 
     let obj;
@@ -453,7 +453,7 @@ class ControllerOrdersLanyards4You {
 
   #renderArtwork(art, oIndex, jIndex) {
     if (!art || typeof art !== "object") {
-      return this.#fg(this.#id('job-artwork-empty', oIndex, jIndex), 'Artwork', 'Sin artwork', {scope:'art', oindex:oIndex, jindex:jIndex, field:'_empty'});
+      return this.#fg(this.#id('job-artwork-empty', oIndex, jIndex), 'Artwork', 'No artwork', {scope:'art', oindex:oIndex, jindex:jIndex, field:'_empty'});
     }
     return `
       <div class="form_row">
@@ -466,7 +466,7 @@ class ControllerOrdersLanyards4You {
   #renderImages(arr, oIndex, jIndex) {
     const list = Array.isArray(arr) ? arr : [];
     if (!list.length) {
-      return this.#fg(this.#id('job-images-empty', oIndex, jIndex), 'Images', 'Sin imágenes', {scope:'image', oindex:oIndex, jindex:jIndex, iindex:-1, field:'_empty'});
+      return this.#fg(this.#id('job-images-empty', oIndex, jIndex), 'Images', 'No images', {scope:'image', oindex:oIndex, jindex:jIndex, iindex:-1, field:'_empty'});
     }
     return list.map((im, i) => {
       return `
@@ -491,7 +491,7 @@ class ControllerOrdersLanyards4You {
   #renderTexts(arr, oIndex, jIndex) {
     const list = Array.isArray(arr) ? arr : [];
     if (!list.length) {
-      return this.#fg(this.#id('job-texts-empty', oIndex, jIndex), 'Texts', 'Sin textos', {scope:'text', oindex:oIndex, jindex:jIndex, tindex:-1, field:'_empty'});
+      return this.#fg(this.#id('job-texts-empty', oIndex, jIndex), 'Texts', 'No text', {scope:'text', oindex:oIndex, jindex:jIndex, tindex:-1, field:'_empty'});
     }
     return list.map((t, i) => {
       return `

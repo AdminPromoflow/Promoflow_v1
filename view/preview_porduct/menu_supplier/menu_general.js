@@ -69,7 +69,7 @@ class Menu_Supplier {
 
       })
       .catch(() => {
-        alert("Error de red. Intenta nuevamente.");
+        alert("Network error. Please try again.");
       });
   }
 
@@ -121,7 +121,7 @@ class Menu_Supplier {
         }
       })
       .catch(() => {
-        alert("Error de red. Intenta nuevamente.");
+        alert("Network error. Please try again.");
       });
   }
 }

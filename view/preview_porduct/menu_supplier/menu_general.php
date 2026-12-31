@@ -8,7 +8,7 @@ $jsTime = filemtime('../../view/preview_porduct/menu_supplier/menu_general.js');
 <!-- HEADER -->
 <header class="site-header">
   <!-- Marca / logo -->
-  <a class="brand" href="../../view/dashboard_supplier/index.php" aria-label="Inicio">
+  <a class="brand" href="../../view/dashboard_supplier/index.php" aria-label="Home">
     <h1 class="brand-text">.63</h1>
     <!-- Si quieres imagen, descomenta:
     <img src="../../view/login/menu/img/logo.png" alt="" class="brand-logo">
@@ -19,7 +19,7 @@ $jsTime = filemtime('../../view/preview_porduct/menu_supplier/menu_general.js');
   <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
 
   <!-- Botón hamburguesa -->
-  <label for="nav-toggle" class="burger" aria-label="Abrir menú" aria-controls="site-nav"></label>
+  <label for="nav-toggle" class="burger" aria-label="Open menu" aria-controls="site-nav"></label>
 
   <!-- Navegación -->
   <nav id="site-nav" class="nav">

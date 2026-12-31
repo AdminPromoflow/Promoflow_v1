@@ -15,7 +15,7 @@ $jsTime = filemtime('../../view/order_W3P/order/order.js');   // ejemplo: '../Ho
   <div class="accordion">
     <div class="accordion_header">
       <!-- Fecha dinámica con PHP: hoy -->
-      Orden - Today (<?= date('Y-m-d') ?>)
+      Order - Today (<?= date('Y-m-d') ?>)
       <!-- Flecha visual para el acordeón -->
       <span class="arrow">&#9660;</span>
     </div>
@@ -85,7 +85,7 @@ $jsTime = filemtime('../../view/order_W3P/order/order.js');   // ejemplo: '../Ho
     </div>
     <div class="accordion_content">
       <!-- Se puede duplicar el mismo contenido del primer acordeón aquí -->
-      <p>[Los mismos inputs aquí]</p>
+      <p>Order details are unavailable for this date.</p>
     </div>
   </div>
 
@@ -96,7 +96,7 @@ $jsTime = filemtime('../../view/order_W3P/order/order.js');   // ejemplo: '../Ho
       <span class="arrow">&#9660;</span>
     </div>
     <div class="accordion_content">
-      <p>[Los mismos inputs aquí]</p>
+      <p>Order details are unavailable for this date.</p>
     </div>
   </div>
 
