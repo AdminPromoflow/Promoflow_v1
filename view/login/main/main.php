@@ -18,6 +18,7 @@ $jsTime = filemtime('../../view/login/main/main.js');   // ejemplo: '../Home/5.V
         </label>
 
         <button id="btn_login" type="submit">Access</button>
+        <a href="../manufacturer/index.php">Manufacturer sign in</a>
       </div>
       <div class="logo_section">
         <h3>Your product management interface is ready for you.</h3>

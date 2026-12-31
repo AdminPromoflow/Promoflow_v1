@@ -30,6 +30,10 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
 
   <nav class="sidebar-left-menu">
     <?php if ($sidebarIsAdmin): ?>
+    <a class="<?= $sidebarClass('manufacturers') ?>" href="../../view/manufacturers/index.php" <?= $sidebarCurrentPage === 'manufacturers' ? 'aria-current="page"' : '' ?>>
+      <span class="sidebar-item-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 21V4h4l1 9 6-5v5l7-5v13H3Z M7 17h2m3 0h2m3 0h1"/></svg></span>
+      <span>Manufacturers</span>
+    </a>
     <a class="<?= $sidebarClass('supplier_promotions') ?>" href="../../view/supplier_promotions/index.php" <?= $sidebarCurrentPage === 'supplier_promotions' ? 'aria-current="page"' : '' ?>>
       <span class="sidebar-item-icon" aria-hidden="true">%</span>
       <span>Supplier Promotions</span>
@@ -50,15 +54,23 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
       <span>Approvals</span>
     </button>
 
-    <button class="sidebar-left-menu-item" type="button" data-sidebar-placeholder="Orders">
+    <?php if ($sidebarIsAdmin):
+      $dot63Base = rtrim(getenv('DOT63_ASSET_BASE') ?: (strpos(__DIR__, '/Applications/XAMPP/') === 0 ? '/Dot63_v1' : '/dot63'), '/');
+    ?>
+    <a class="sidebar-left-menu-item" href="<?= htmlspecialchars($dot63Base, ENT_QUOTES, 'UTF-8') ?>/view/manufacturer_orders/index.php">
       <span class="sidebar-item-icon" aria-hidden="true">▣</span>
       <span>Orders</span>
-    </button>
+    </a>
+    <?php endif; ?>
 
     <a class="<?= $sidebarClass('user_manager') ?>" id="open_user_manager" href="../../view/user_manager/index.php" <?= $sidebarCurrentPage === 'user_manager' ? 'aria-current="page"' : '' ?>>
       <span class="sidebar-item-icon" aria-hidden="true">♙</span>
       <span>User Manager</span>
     </a>
+    <button class="sidebar-left-menu-item" type="button" data-clear-cache title="Actualiza los archivos y datos de esta página sin cerrar sesión.">
+      <span class="sidebar-item-icon" aria-hidden="true">↻</span>
+      <span>Limpiar caché</span>
+    </button>
   </nav>
 </aside>
 

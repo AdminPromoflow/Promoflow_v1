@@ -1,4 +1,33 @@
 /* ===== HEADER PRINCIPAL ===== */
+.menu-cache-button {
+  border:0;
+  background:none;
+  color:lightgrey;
+  font:inherit;
+  padding:1rem;
+  cursor:pointer;
+}
+[data-clear-cache]:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+.cache-refresh-status {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:10000;
+  max-width:min(460px,calc(100vw - 40px));
+  margin:0;
+  padding:16px 20px;
+  border:1px solid #62738a;
+  border-radius:12px;
+  background:#203047;
+  color:#fff;
+  box-shadow:0 8px 28px #0003;
+  font:500 14px/1.6 system-ui,sans-serif;
+}
+.cache-refresh-status[hidden] { display:none; }
+.cache-refresh-status.is-error { border-color:#f2ac82; }
 .header_menu {
 
   position: sticky;

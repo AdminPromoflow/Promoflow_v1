@@ -1,6 +1,6 @@
 <?php
-$cssFile = __DIR__ . '/../../view/global/menu/menu.css';
-$jsFile  = __DIR__ . '/../../view/global/menu/menu.js';
+$cssFile = __DIR__ . '/menu.css';
+$jsFile  = __DIR__ . '/menu.js';
 
 $cssTime = file_exists($cssFile) ? filemtime($cssFile) : time();
 $jsTime  = file_exists($jsFile)  ? filemtime($jsFile)  : time();
@@ -31,9 +31,12 @@ $jsTime  = file_exists($jsFile)  ? filemtime($jsFile)  : time();
 
   <ul>
     <li><a href="../../view/user_manager/index.php">User manager</a></li>
+    <li><button type="button" class="menu-cache-button" data-clear-cache title="Actualiza los archivos y datos de esta página sin cerrar sesión.">Limpiar caché</button></li>
     <li id="logout"><a href="#" role="button">Logout</a></li>
   </ul>
 </nav>
+
+<p id="cache-refresh-status" class="cache-refresh-status" role="status" aria-live="polite" hidden></p>
 
 <!-- load menu.js with cache busting -->
 <script src="../../view/global/menu/menu.js?v=<?= $jsTime ?>" defer></script>
