@@ -2,10 +2,10 @@
 require_once __DIR__ . '/../../../controller/promoflow/admin_access.php';
 try { $sidebarIsAdmin = PromoflowAdminAccess::current() !== null; } catch (Throwable $e) { $sidebarIsAdmin = false; }
 $sidebarViewBase = htmlspecialchars(($promoflowBase ?? '../..') . '/view', ENT_QUOTES, 'UTF-8');
-$sidebarDot63 = rtrim(getenv('DOT63_ASSET_BASE') ?: (strpos(__DIR__, '/Applications/XAMPP/') === 0 ? '/Dot63_v1' : '/dot63'), '/');
 $sidebarCssFile = __DIR__ . '/section_sidebar_navigation.css';
 $sidebarJsFile = __DIR__ . '/section_sidebar_navigation.js';
 $sidebarCurrentPage = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? ''));
+if ($sidebarCurrentPage === 'manufacturer_orders') $sidebarCurrentPage = 'orders';
 $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string {
     return 'sidebar-left-menu-item' . ($sidebarCurrentPage === $page ? ' is-active' : '');
 };
@@ -54,7 +54,7 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
           Messages
         </a>
         <?php if ($sidebarIsAdmin): ?>
-        <a class="<?= $sidebarClass('manufacturer_orders') ?>" href="<?= htmlspecialchars($sidebarDot63, ENT_QUOTES, 'UTF-8') ?>/view/manufacturer_orders/index.php" <?= $sidebarCurrentPage === 'manufacturer_orders' ? 'aria-current="page"' : '' ?>>
+        <a class="<?= $sidebarClass('orders') ?>" href="<?= $sidebarViewBase ?>/orders/index.php" <?= $sidebarCurrentPage === 'orders' ? 'aria-current="page"' : '' ?>>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM9 12h6m-6 4h4"/></svg>
           Orders
         </a>
