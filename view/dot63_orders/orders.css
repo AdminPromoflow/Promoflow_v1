@@ -105,6 +105,20 @@
 #orders-list h2 { font-size: 16px; }
 #orders-list :is(time, small) { display: block; font-size: 13px; color: var(--muted); }
 #orders-panel footer { padding: 14px 20px; font-size: 14px; }
+#doc63-orders .proof-section > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+#doc63-orders .proof-jobs > summary { padding-bottom: 10px; }
+#doc63-orders .proof-jobs > .proof-job { border-top: 1px solid var(--line); }
+#doc63-orders .proof-times .delivery-job:first-child { border-top: 0; }
+#doc63-orders .proof-delivery .proof-facts + .proof-facts {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
 
 @container (max-width: 800px) {
   #doc63-orders [role="tablist"] { display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px; gap: 4px; }
@@ -113,6 +127,8 @@
   #doc63-orders [aria-selected="true"] { box-shadow: none; background: #e1f4ef; }
 }
 @container (max-width: 480px) {
+  #doc63-orders .proof-section > summary { grid-template-columns: 1fr 16px; gap: 4px; }
+  #doc63-orders .proof-section > summary::after { grid-area: 1 / 2 / 3; }
   #doc63-orders [role="tab"] { flex-direction: column; gap: 3px; font-size: 12px; }
   #orders-list article header, #orders-panel footer { padding: 12px 14px; }
   #doc63-orders footer button { padding: 8px 10px; font-size: 13px; }

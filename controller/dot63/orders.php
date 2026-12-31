@@ -20,7 +20,10 @@ try {
         if (!is_int($input['order_id'] ?? null) || $input['order_id'] < 1) {
             throw new InvalidArgumentException('Invalid order number.', 422);
         }
-        require_once $root . '/model/delivery_options.php';
+        // A partial Dot63 rollout must not hide the saved order and its artwork.
+        if (is_file($root . '/model/delivery_options.php') && is_file($root . '/model/delivery_price.php')) {
+            require_once $root . '/model/delivery_options.php';
+        }
         $result = ['order' => Dot63Orders::proofDetails(promotionDatabase(), $input['order_id'])];
     } elseif (($input['action'] ?? 'list') === 'list' && is_string($input['stage'] ?? null) && is_int($input['page'] ?? null)) {
         $result = Dot63Orders::byStage(promotionDatabase(), $input['stage'], $input['page']);
@@ -31,7 +34,8 @@ try {
 } catch (Throwable $error) {
     $code = $error->getCode();
     if ($error instanceof PDOException || !in_array($code, [400, 403, 404, 405, 419, 422], true)) {
-        error_log('DOC 63 orders: ' . get_class($error) . ' at ' . basename($error->getFile()) . ':' . $error->getLine());
+        error_log(sprintf('DOC 63 orders: %s (%s) at %s:%d', get_class($error), $code,
+            basename($error->getFile()), $error->getLine()));
         $code = 503;
     }
     http_response_code($code);

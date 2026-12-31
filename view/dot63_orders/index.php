@@ -2,12 +2,15 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../controller/promoflow/admin_access.php';
+require_once __DIR__ . '/../../controller/dot63/promotion_database.php';
 require_once __DIR__ . '/../../model/promoflow/dot63_orders.php';
 
 header('Cache-Control: no-store');
 try {
     PromoflowAdminAccess::requireAdmin();
     $csrf = PromoflowAdminAccess::token();
+    $detailsFile = promotionAppRoot() . '/view/global/order_details/order_details.js';
+    $detailsVersion = is_file($detailsFile) ? filemtime($detailsFile) : '1';
     $dotBase = rtrim(getenv('DOT63_ASSET_BASE') ?: (strpos(__DIR__, '/Applications/XAMPP/') === 0 ? '/Dot63_v1' : '/dot63'), '/');
 } catch (Throwable $error) {
     if ($error->getCode() === 401) { header('Location: ../login/index.php'); exit; }
@@ -33,7 +36,7 @@ try {
 <div class="user-manager-shell">
   <?php require __DIR__ . '/../global/section_sidebar_navigation/section_sidebar_navigation.php'; ?>
   <main class="user-manager-content" id="doc63-orders" data-token="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>"
-        data-dot-base="<?= htmlspecialchars($dotBase, ENT_QUOTES, 'UTF-8') ?>">
+        data-dot-base="<?= htmlspecialchars($dotBase, ENT_QUOTES, 'UTF-8') ?>" data-details-version="<?= $detailsVersion ?>">
     <header class="orders-heading">
       <div><small>DOC 63</small><h1>Orders</h1></div>
       <button type="button" id="orders-refresh">

@@ -44,6 +44,52 @@
     return line;
   }
 
+  function section(label, description, className) {
+    const details = element('details', '', 'proof-section ' + className);
+    const summary = document.createElement('summary');
+    summary.append(element('strong', label), element('small', description));
+    details.append(summary);
+    return details;
+  }
+
+  function promotions(order) {
+    const code = order.promotion_code?.trim();
+    const applied = code || (Number(order.discount_total) > 0 ? 'Discount applied' : 'No promotion');
+    const details = section('Promotions', applied, 'proof-promotions');
+    const body = element('dl', '', 'proof-facts delivery-info');
+    const currency = /^[a-z]{3}$/i.test(order.currency) ? order.currency : 'GBP';
+    const format = new Intl.NumberFormat('en-GB', {style: 'currency', currency});
+    for (const [label, value] of [
+      ['Order subtotal', order.subtotal], ['Discount', order.discount_total],
+      ['Delivery charged', order.shipping_total], ['Order total', order.total_amount]
+    ]) {
+      const pair = document.createElement('div');
+      const recorded = value != null && value !== '' && Number.isFinite(Number(value));
+      pair.append(element('dt', label), element('dd', recorded ? format.format(value) : 'Not recorded'));
+      body.append(pair);
+    }
+    details.append(body);
+    return details;
+  }
+
+  function deliveryTimes(jobs) {
+    const times = jobs.map(job => {
+      const days = job.delivery_time_days;
+      if (days == null || days === '') return 'Not recorded';
+      return days + (Number(days) === 1 ? ' working day' : ' working days');
+    });
+    const details = section('Delivery time', new Set(times).size === 1 ? times[0] : 'See each job', 'proof-times');
+    const body = element('div', '', 'delivery-info');
+    jobs.forEach((job, index) => {
+      const line = element('div', '', 'delivery-job');
+      line.append(element('strong', ['Job #' + job.job_id, job.product].filter(Boolean).join(' · ')),
+        element('span', times[index]));
+      body.append(line);
+    });
+    details.append(body);
+    return details;
+  }
+
   function orderRow(order, pending, signal) {
     const row = document.createElement('article');
     const title = element('h2', 'Order #' + order.id);
@@ -73,7 +119,7 @@
         const dotBase = root.dataset.dotBase;
         const [result, {createOrderView}] = await Promise.all([
           query({action: 'proof', order_id: order.id}, signal),
-          import(dotBase + '/view/global/order_details/order_details.js')
+          import(dotBase + '/view/global/order_details/order_details.js?v=' + root.dataset.detailsVersion)
         ]);
         if (signal.aborted) return;
         const {proofJob, deliveryRow} = createOrderView({
@@ -83,7 +129,17 @@
             : null
         });
         const details = result.order;
-        content.replaceChildren(...details.jobs.map(job => proofJob(details, job, signal)), deliveryRow(details));
+        const count = details.jobs.reduce((total, job) => total + job.options.length, 0);
+        const jobs = section('Jobs', count + (count === 1 ? ' item' : ' items'), 'proof-jobs');
+        jobs.open = true;
+        for (const job of details.jobs) {
+          const entry = proofJob(details, job, signal);
+          // Allow simultaneous previews here while suppliers use a single-job accordion.
+          entry.removeAttribute('name');
+          entry.open = true;
+          jobs.append(entry);
+        }
+        content.replaceChildren(jobs, deliveryRow(details), promotions(details), deliveryTimes(details.jobs));
       } catch (error) {
         if (signal.aborted) return;
         loaded = false;
