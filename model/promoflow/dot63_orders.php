@@ -130,33 +130,7 @@ final class Dot63Orders
         }
         if (!$jobs) throw new RuntimeException('This order is no longer pending proof. Refresh the list.', 404);
 
-        // Checkout stores the address and charge, not a selected delivery time.
-        // Limit today's catalog to this order's options and matching quantity tiers.
-        $catalogs = [];
-        foreach ($jobs as $job) {
-            $productId = (int)$job['product_id'];
-            $job['delivery'] = null;
-            if ($productId) {
-                if (!array_key_exists($productId, $catalogs)) {
-                    try {
-                        $catalogs[$productId] = DeliveryOptions::catalog($db, $productId);
-                    } catch (InvalidArgumentException $error) {
-                        $catalogs[$productId] = null;
-                    }
-                }
-                $catalog = $catalogs[$productId];
-                if ($catalog) {
-                    $ids = array_column($job['options'], 'id');
-                    $job['delivery'] = [
-                        'variations' => array_values(array_filter($catalog['variations'], static fn($v) => in_array($v['id'], $ids, true))),
-                        'prices' => array_values(array_filter($catalog['prices'], static fn($p) =>
-                            in_array($p['variationId'], $ids, true) && $job['quantity'] >= $p['min']
-                            && (!$p['max'] || $job['quantity'] <= $p['max']))),
-                    ];
-                }
-            }
-            $order['jobs'][] = $job;
-        }
+        $order['jobs'] = DeliveryOptions::forJobs($db, $jobs);
         return $order;
     }
 
