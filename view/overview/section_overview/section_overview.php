@@ -7,7 +7,7 @@
       <h1>Operations Dashboard</h1>
       <ul class="overview-platforms" aria-label="Platforms">
         <li>
-          <a class="overview-platform is-active" href="#dot63-approval-count" aria-label="DOC 63, active. View approvals">
+          <a class="overview-platform is-active" href="#dot63-approval-count" aria-label="DOC 63, active. Approve Products for Publication">
             <strong>DOC 63</strong>
             <span>Active</span>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
@@ -24,7 +24,7 @@
 
     <div class="approvals-details-container">
       <h2 class="details-header">
-        DOC 63 approvals
+        Approve Products for Publication on DOC 63
         <span id="dot63-approval-count" aria-live="polite">—</span>
       </h2>
 

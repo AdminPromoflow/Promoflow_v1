@@ -59,7 +59,7 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
         <?php endif; ?>
         <a class="<?= $sidebarClass('approvals') ?>" href="<?= $sidebarViewBase ?>/overview/index.php#dot63-approval-count" data-approvals <?= $sidebarCurrentPage === 'approvals' ? 'aria-current="location"' : '' ?>>
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
-          Approvals
+          Approve Products for Publication
         </a>
       </div>
     </details>
