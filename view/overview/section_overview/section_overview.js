@@ -15,14 +15,27 @@ class SectionOverview {
       });
     }
 
-    // ✅ Botones del card "User manager"
-    document.querySelectorAll('[data-go="user-manager"]').forEach((btn) => {
-      btn.addEventListener("click", () => {
-        window.location.href = "../../view/user_manager/index.php";
-      });
-    });
+    const sections = document.getElementById("dot63-sections");
+    const approvals = document.getElementById("dot63-approvals");
+    const link = sections?.querySelector('[aria-controls="dot63-approvals"]');
+    if (!link || !approvals) return;
 
-    this.getOverviewData();
+    // The dashboard and the sidebar share the same approvals deep link.
+    const updateView = () => {
+      const selected = location.hash === link.hash;
+      sections.classList.toggle("has-approvals", selected);
+      approvals.hidden = !selected;
+      if (selected) {
+        link.setAttribute("aria-current", "location");
+        this.getOverviewData();
+        approvals.querySelector("h2").focus({ preventScroll: true });
+        approvals.scrollIntoView({ block: "nearest" });
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    };
+    window.addEventListener("hashchange", updateView);
+    updateView();
   }
 
   getOverviewData() {
@@ -135,6 +148,8 @@ class SectionOverview {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => new SectionOverview(), { once: true });
+} else {
   new SectionOverview();
-});
+}

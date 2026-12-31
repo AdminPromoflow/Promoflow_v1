@@ -7,7 +7,7 @@
       <h1>Operations Dashboard</h1>
       <ul class="overview-platforms" aria-label="Platforms">
         <li>
-          <a class="overview-platform is-active" href="#dot63-approval-count" aria-label="DOC 63, active. Approve Products for Publication">
+          <a class="overview-platform is-active" href="#dot63-sections" aria-controls="dot63-sections">
             <strong>DOC 63</strong>
             <span>Active</span>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
@@ -22,8 +22,40 @@
       </ul>
     </header>
 
-    <div class="approvals-details-container">
-      <h2 class="details-header">
+    <nav class="overview-sections" id="dot63-sections" aria-label="DOC 63" tabindex="-1">
+      <?php if ($sidebarIsAdmin): ?>
+        <a class="overview-section" href="../supplier_promotions/index.php" aria-labelledby="doc63-promotions-title">
+          <svg class="overview-section-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="m5 19 14-14"/>
+          </svg>
+          <span>
+            <strong id="doc63-promotions-title">Supplier Promotions</strong>
+            <small>Manage supplier offers and discounts.</small>
+          </span>
+        </a>
+        <a class="overview-section" href="../manufacturers/index.php" aria-labelledby="doc63-manufacturers-title">
+          <svg class="overview-section-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 21V4h4l1 9 6-5v5l7-5v13H3Z M7 17h2m3 0h2m3 0h1"/>
+          </svg>
+          <span>
+            <strong id="doc63-manufacturers-title">Manufacturers</strong>
+            <small>Manage manufacturers and their suppliers.</small>
+          </span>
+        </a>
+      <?php endif; ?>
+      <a class="overview-section" href="#dot63-approval-count" aria-labelledby="doc63-approvals-title" aria-controls="dot63-approvals">
+        <svg class="overview-section-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
+        </svg>
+        <span>
+          <strong id="doc63-approvals-title">Approvals</strong>
+          <small>Review products for publication.</small>
+        </span>
+      </a>
+    </nav>
+
+    <div class="approvals-details-container" id="dot63-approvals" hidden>
+      <h2 class="details-header" tabindex="-1">
         Approve Products for Publication on DOC 63
         <span id="dot63-approval-count" aria-live="polite">—</span>
       </h2>
