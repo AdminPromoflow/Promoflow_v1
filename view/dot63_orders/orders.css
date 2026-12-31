@@ -1,0 +1,144 @@
+#doc63-orders {
+  --ink: #172f4b;
+  --muted: #526780;
+  --line: #dce5ee;
+  --accent: #146b63;
+  font: 15px/1.5 "Poppins", system-ui, sans-serif;
+}
+#doc63-orders [hidden] { display: none; }
+#doc63-orders :is(h1, h2) { margin: 0; }
+#doc63-orders svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#doc63-orders button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  padding: 10px 14px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+}
+#doc63-orders button:hover:enabled { background: #eef5fb; }
+#doc63-orders button:disabled { opacity: .5; cursor: default; }
+#doc63-orders :focus-visible { outline: 2px solid #407cb6; outline-offset: -3px; }
+#doc63-orders :is(.orders-heading, article header, footer) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+#doc63-orders .orders-heading { margin: 6px 0 20px; }
+#doc63-orders .orders-heading small { color: #a9ccef; font-weight: 700; letter-spacing: .14em; }
+#doc63-orders h1 { font-size: 34px; line-height: 1.35; }
+.orders-card {
+  background: white;
+  color: var(--ink);
+  color-scheme: light;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px #11223933;
+}
+#doc63-orders [role="tablist"] {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  padding-inline: 12px;
+}
+#doc63-orders [role="tab"] {
+  flex: 1 1 auto;
+  padding: 19px 8px;
+  border: none;
+  border-radius: 0;
+  color: var(--muted);
+}
+#doc63-orders [role="tab"] span {
+  background: #edf1f6;
+  font-size: 12px;
+  min-width: 24px;
+  padding: 3px 7px;
+  border-radius: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#doc63-orders [aria-selected="true"] {
+  color: var(--accent);
+  box-shadow: inset 0 -3px var(--accent);
+}
+#doc63-orders [aria-selected="true"] span { color: white; background: var(--accent); }
+#orders-message {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 66px 20px;
+}
+#orders-message strong { font-size: 18px; }
+#orders-message span { color: var(--muted); font-size: 14px; }
+#doc63-orders #orders-message svg {
+  box-sizing: content-box;
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.5;
+  padding: 16px;
+  background: #e8f6f3;
+  color: var(--accent);
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+#orders-list article header {
+  background: #f4f7fb;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+}
+#orders-list article + article, #orders-panel footer { border-top: 1px solid var(--line); }
+#orders-list h2 { font-size: 16px; }
+#orders-list :is(time, small) { display: block; font-size: 13px; color: var(--muted); }
+#orders-list .order-job {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  margin: 0 24px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#orders-list .order-job + .order-job { border-top: 1px solid var(--line); }
+#orders-list .job-stage {
+  justify-self: end;
+  border-radius: 16px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: #e8effa;
+  color: #29567e;
+}
+#orders-panel footer { padding: 14px 20px; font-size: 14px; }
+
+@container (max-width: 800px) {
+  #doc63-orders [role="tablist"] { display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px; gap: 4px; }
+  #doc63-orders [role="tab"] { grid-column: span 2; padding: 10px 2px; border-radius: 9px; font-size: 13px; }
+  #doc63-orders [role="tab"]:nth-child(-n+2) { grid-column: span 3; }
+  #doc63-orders [aria-selected="true"] { box-shadow: none; background: #e1f4ef; }
+  #orders-list .order-job { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  #orders-list .order-job span:nth-child(2) { grid-area: 2 / 1; }
+  #orders-list .order-job span:nth-child(3) { justify-self: end; }
+}
+@container (max-width: 480px) {
+  #doc63-orders [role="tab"] { flex-direction: column; gap: 3px; font-size: 12px; }
+  #orders-list .order-job { margin: 0 14px; font-size: 13px; }
+  #orders-list article header, #orders-panel footer { padding: 12px 14px; }
+  #doc63-orders footer button { padding: 8px 10px; font-size: 13px; }
+}

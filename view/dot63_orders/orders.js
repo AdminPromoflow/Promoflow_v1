@@ -42,7 +42,7 @@
   }
 
   function notice(title, detail = '', showIcon = false) {
-    message.querySelector('svg').hidden = !showIcon;
+    message.querySelector('svg').toggleAttribute('hidden', !showIcon);
     message.querySelector('strong').textContent = title;
     message.querySelector('span').textContent = detail;
     message.hidden = false;
