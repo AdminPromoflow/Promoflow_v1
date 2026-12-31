@@ -1,3 +1,5 @@
+// The Orders page loads this same menu from a different application path.
+const promoFlowRoot = new URL('../../../', document.currentScript.src);
 class Menu {
   constructor() {
     this.toggle = document.getElementById("toggle-menu");
@@ -17,7 +19,7 @@ class Menu {
 
   // check if the session is active
   checkSession() {
-    fetch("../../controller/promoflow/session.php", {
+    fetch(new URL('controller/promoflow/session.php', promoFlowRoot).href, {
       method: "POST",
       credentials: "same-origin",
       cache: "no-store",
@@ -27,7 +29,7 @@ class Menu {
       .then((response) => response.json())
       .then((data) => {
         if (data.status === "error") {
-          window.location.replace("../../view/login/index.php");
+          window.location.replace(new URL('view/login/index.php', promoFlowRoot).href);
         }
       })
       .catch((error) => {
@@ -37,7 +39,7 @@ class Menu {
 
   // logout user
   logout() {
-    fetch("../../controller/promoflow/session.php", {
+    fetch(new URL('controller/promoflow/session.php', promoFlowRoot).href, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "off" }),
@@ -48,7 +50,7 @@ class Menu {
           // close menu if open
           if (this.toggle) this.toggle.checked = false;
 
-          window.location.href = "../../view/login/index.php";
+          window.location.href = new URL('view/login/index.php', promoFlowRoot).href;
         }
       })
       .catch((error) => {
@@ -92,7 +94,7 @@ const menu = new Menu();
     const abort = new AbortController();
     const timeout = setTimeout(() => abort.abort(), 20000);
     try {
-      const response = await fetch('../../controller/promoflow/clear_cache.php', {
+      const response = await fetch(new URL('controller/promoflow/clear_cache.php', promoFlowRoot).href, {
         method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: abort.signal,
         headers: { 'X-Promoflow-Cache-Refresh': '1' }
       });

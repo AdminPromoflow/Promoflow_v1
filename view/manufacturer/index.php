@@ -10,7 +10,7 @@ $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 $profile = null;
 $error = '';
 try {
-    require_once promotionAppRoot().'/model/manufacturers.php';
+    require_once __DIR__.'/../../model/promoflow/manufacturers.php';
     $directory = new Manufacturers(promotionDatabase());
     if ($_SERVER['REQUEST_METHOD']==='POST') {
         if (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'],$_POST['csrf'])) {

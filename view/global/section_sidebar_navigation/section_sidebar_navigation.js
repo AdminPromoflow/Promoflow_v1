@@ -9,15 +9,43 @@ class SideNavigation {
     this.btnOpen.addEventListener("click", () => this.open());
     this.btnClose.addEventListener("click", () => this.close());
 
-    document.querySelectorAll("[data-sidebar-placeholder]").forEach((item) => {
+    if (this.sidebar.closest(".doc63-workspace")) {
+      const compact = matchMedia("(max-width: 900px)");
+      if (compact.matches) this.close();
+      compact.addEventListener("change", () => compact.matches ? this.close() : this.open());
+    }
+
+    const notice = document.getElementById("sidebar-construction");
+    this.sidebar.querySelectorAll("[data-sidebar-placeholder]").forEach((item) => {
       item.addEventListener("click", () => {
-        const label = item.dataset.sidebarPlaceholder || "This section";
-        window.alert(`${label} is not available yet.`);
+        notice.querySelector("h2").textContent = item.dataset.sidebarPlaceholder;
+        notice.showModal();
       });
     });
+
+    const overview = this.sidebar.querySelector("[data-overview]");
+    const approvals = this.sidebar.querySelector("[data-approvals]");
+    if (overview && approvals && document.getElementById("dot63-approval-count")) {
+      const updateLocation = () => {
+        const inApprovals = location.hash === approvals.hash;
+        const current = inApprovals ? approvals : overview;
+        const other = inApprovals ? overview : approvals;
+        current.classList.add("is-active");
+        current.setAttribute("aria-current", inApprovals ? "location" : "page");
+        other.classList.remove("is-active");
+        other.removeAttribute("aria-current");
+        if (inApprovals) {
+          approvals.closest("details").open = true;
+          if (matchMedia("(max-width: 900px)").matches) this.close();
+        }
+      };
+      window.addEventListener("hashchange", updateLocation);
+      updateLocation();
+    }
   }
 
   open() {
+    this.sidebar.inert = false;
     this.sidebar.classList.add("side-open");
     this.sidebar.classList.remove("side-close");
     this.btnOpen.classList.add("is-hidden");
@@ -25,6 +53,7 @@ class SideNavigation {
   }
 
   close() {
+    this.sidebar.inert = true;
     this.sidebar.classList.add("side-close");
     this.sidebar.classList.remove("side-open");
     this.btnOpen.classList.remove("is-hidden");

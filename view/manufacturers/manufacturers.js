@@ -20,7 +20,7 @@
     return wrapper;
   };
   const api = async (action, payload = {}) => {
-    const r = await fetch('../../controller/dot63/manufacturers.php', {
+    const r = await fetch('../../controller/promoflow/manufacturers.php', {
       method: 'POST', headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ action, _csrf: byId('mf').dataset.token, ...payload })
     });

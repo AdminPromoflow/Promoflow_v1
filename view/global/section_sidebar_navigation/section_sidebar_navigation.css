@@ -1,6 +1,15 @@
 /* =========================
-   SIDEBAR NAV (matches screenshot)
+   Dashboard navigation
 ========================= */
+body.doc63-workspace { overflow-x: clip; --workspace-height: calc(100dvh - 148px); }
+.doc63-workspace .header_menu { position: relative; top: auto; }
+.doc63-workspace .sidebar-open { background: #20344c; }
+.doc63-workspace:has(.side-close) .title_menu { margin-left: 60px; }
+.doc63-workspace .user-manager-content { flex: 1 1 0; container-type: inline-size; }
+@media (min-width: 901px) {
+  .doc63-workspace .section-sidebar-navigation { height: max(360px, var(--workspace-height)); }
+}
+
 .section-sidebar-navigation{
   --sb-bg: #2e415a;
   --sb-panel: rgba(255,255,255,.04);
@@ -9,8 +18,7 @@
   --sb-text: rgba(255,255,255,.92);
   --sb-muted: rgba(255,255,255,.72);
 
-             /* <- CAMBIO */
-  z-index: 9999;       /* para que quede encima */
+  z-index: 9999;
 
   position: sticky;
   top: 16px;
@@ -18,7 +26,7 @@
   flex: 0 0 300px;
   width: 300px;
   height: calc(100vh - 32px);
-  min-height: 560px;
+  min-height: 0;
   overflow-y: auto;
   background: var(--sb-bg);
   border-radius: 26px;
@@ -26,7 +34,7 @@
   padding: 18px 14px;
   box-sizing: border-box;
 
-  margin-right: 0;     /* ya no aplica cuando es absolute */
+  margin-right: 0;
 
   display: flex;
   flex-direction: column;
@@ -52,7 +60,9 @@
 .section-sidebar-navigation.side-close{
   transform: translateX(-110%);
   opacity: 0;
+  flex-basis: 0;
   width: 0;
+  overflow: hidden;
   transition: .5s;
   pointer-events: none;
   padding-left: 0;
@@ -94,7 +104,7 @@
   border: 1px solid rgba(255,255,255,.14);
   background: rgba(0,0,0,.34);
   display: grid;
-  z-index: 1;
+  z-index: 101;
   place-items: center;
   cursor: pointer;
   padding: 0;
@@ -113,7 +123,8 @@
   border-radius: 18px;
   border: 1px solid var(--sb-border);
   background: rgba(0,0,0,.10);
-  padding: 14px 14px;
+  padding: 12px 30px 12px 12px;
+  flex: none;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -146,138 +157,122 @@
   font-weight: 520;
 }
 
-/* Menu container */
-.sidebar-left-menu{
-  display: grid;
-  gap: 12px;
-}
 
-/* Menu item */
-.sidebar-left-menu-item{
-  border-radius: 18px;
-  border: 1px solid var(--sb-border2);
-  background: rgba(0,0,0,.08);
-  padding: 16px 16px;
+.sidebar-left-menu, .sidebar-tools, .sidebar-submenu {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.sidebar-left-menu {
+  flex: none;
+  overflow: visible;
+}
+.sidebar-left-menu .sidebar-left-menu-item {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  cursor: pointer;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+  gap: 13px;
   width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   color: var(--sb-text);
-  font: inherit;
   text-align: left;
   text-decoration: none;
-}
-.sidebar-left-menu-item:hover{ filter: brightness(1.06); }
-
-.sidebar-left-menu-item > span:last-child{
-  margin: 0;
-  font-size: 1.08rem;
-  color: var(--sb-text);
-  font-weight: 650;
-}
-
-.sidebar-item-icon{
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.10);
-  color: rgba(255,255,255,.82);
-}
-
-/* Right side: count + chevron */
-.sidebar-right{
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.sidebar-count{
-  min-width: 34px;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.14);
-  background: rgba(255,255,255,.06);
-  color: rgba(255,255,255,.88);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: .92rem;
-  font-weight: 650;
-}
-
-.sidebar-chev{
-  width: 24px;
-  height: 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.10);
-  background: rgba(0,0,0,.10);
-  color: rgba(255,255,255,.75);
-  font-size: .9rem;
-}
-
-/* Active item (like Overview selected) */
-.sidebar-left-menu-item.is-active{
-  background: rgba(0,0,0,.14);
-  border-color: rgba(255,255,255,.16);
-  box-shadow: inset 3px 0 0 rgba(255,255,255,.7);
-}
-
-/* =========================
-   Subcontainer (accordion list)
-========================= */
-.sidebar-left-subcontainer{
-  margin-top: -6px;                 /* tuck under the item like screenshot */
-  border-radius: 22px;
-  border: 1px solid rgba(255,255,255,.10);
-  background: rgba(0,0,0,.10);
-  padding: 12px;
-  display: none;                    /* closed by default */
-  gap: 10px;
-}
-
-.sidebar-left-subcontainer.is-open{
-  display: grid;
-}
-
-.sidebar-left-subcontainer .subitem{
-  border-radius: 16px;
-  border: 1px solid rgba(255,255,255,.10);
-  background: rgba(255,255,255,.03);
-  padding: 14px 14px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
   cursor: pointer;
 }
-.sidebar-left-subcontainer .subitem:hover{ filter: brightness(1.08); }
-
-.sidebar-left-subcontainer .subitem h4{
-  margin: 0;
-  font-size: 1.02rem;
-  color: rgba(255,255,255,.88);
-  font-weight: 620;
+.sidebar-left-menu-item svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  color: #bfcee1;
 }
-
-/* optional: small spacing under last block like screenshot */
-.section-sidebar-navigation::after{
-  content:"";
-  display:block;
-  height: 6px;
+.sidebar-left-menu-item:hover {background: var(--sb-border2)}
+.sidebar-left-menu-item:focus-visible, .sidebar-close:focus-visible, .sidebar-open:focus-visible {
+  outline: 2px solid #acd5ff;
+  outline-offset: -2px;
 }
-
+.sidebar-left-menu .sidebar-left-menu-item.is-active {
+  background: #435e7f;
+  color: white;
+  box-shadow: inset 3px 0 #aed9ff;
+}
+.sidebar-left-menu-item.is-active svg {color: #e0f0ff}
+.sidebar-platform {border-radius: 14px}
+.sidebar-platform[open] {background: rgba(8,27,48,.25)}
+.sidebar-platform summary {list-style: none}
+.sidebar-platform summary::-webkit-details-marker {display: none}
+.sidebar-platform .sidebar-arrow {margin-left: auto; width: 17px; transform: rotate(-90deg)}
+.sidebar-platform[open] .sidebar-arrow {transform: none}
+.sidebar-submenu {
+  margin: 0 8px 10px 23px;
+  border-left: 1px solid rgba(192,218,245,.25);
+  padding-left: 8px;
+  gap: 2px;
+}
+.sidebar-submenu .sidebar-left-menu-item {
+  padding: 9px 8px;
+  min-height: 40px;
+  gap: 9px;
+  font-size: .9rem;
+  font-weight: 500;
+  border-radius: 9px;
+}
+.sidebar-submenu svg {width: 17px; height: 17px}
+.sidebar-tools {border-top: 1px solid var(--sb-border); margin-top: 8px; padding-top: 12px}
+.sidebar-tools [data-clear-cache] {color: var(--sb-muted); font-size: .91rem}
+body:not(:has(#cache-refresh-status)) .sidebar-tools [data-clear-cache] {display: none}
+#dot63-approval-count {scroll-margin-top: 225px}
+#sidebar-construction {
+  margin: auto;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 36px));
+  border: 0;
+  border-radius: 18px;
+  padding: 24px;
+  color: #183450;
+  background: #fff;
+  box-shadow: 0 16px 60px #071e3f40;
+  font-family: inherit;
+}
+#sidebar-construction::backdrop {background: rgba(12,28,48,.56)}
+#sidebar-construction h2 {margin: 0; font-size: 1.25rem}
+#sidebar-construction p {color: #52667c; margin: 6px 0 22px; font-size: 1rem}
+#sidebar-construction form {text-align: right; margin: 0}
+#sidebar-construction button {
+  padding: 9px 24px;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  background: #1d436e;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+@media (max-height: 755px) {
+  .section-sidebar-navigation {padding-block: 12px; gap: 8px}
+  .sidebar-header {padding-block: 7px}
+  .sidebar-left-menu .sidebar-left-menu-item {min-height: 40px; padding-block: 8px}
+  .sidebar-submenu .sidebar-left-menu-item {min-height: 36px; padding-block: 7px}
+  .sidebar-tools {padding-top: 6px; margin-top: 4px}
+}
 @media (max-width: 900px){
   .section-sidebar-navigation{
     position: fixed;
     inset: 12px auto 12px 12px;
+    max-width: calc(100vw - 24px);
     height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
     min-height: 0;
     z-index: 9999;
     box-shadow: 0 24px 70px rgba(0,0,0,.5);
