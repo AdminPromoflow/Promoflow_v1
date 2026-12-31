@@ -42,6 +42,15 @@
             <small>Manage manufacturers and their suppliers.</small>
           </span>
         </a>
+        <a class="overview-section" href="../dot63_orders/index.php" aria-labelledby="doc63-orders-title">
+          <svg class="overview-section-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 8l3-5h12l3 5v13H3zM3 8h18M9 12h6M12 3v5"/>
+          </svg>
+          <span>
+            <strong id="doc63-orders-title">Orders</strong>
+            <small>Track orders from proof to delivery and returns.</small>
+          </span>
+        </a>
       <?php endif; ?>
       <a class="overview-section" href="#dot63-approval-count" aria-labelledby="doc63-approvals-title" aria-controls="dot63-approvals">
         <svg class="overview-section-icon" aria-hidden="true" viewBox="0 0 24 24">

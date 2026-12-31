@@ -56,6 +56,10 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V4h4l1 9 6-5v5l7-5v13H3Z M7 17h2m3 0h2m3 0h1"/></svg>
           Manufacturers
         </a>
+        <a class="<?= $sidebarClass('dot63_orders') ?>" href="<?= $sidebarViewBase ?>/dot63_orders/index.php" <?= $sidebarCurrentPage === 'dot63_orders' ? 'aria-current="page"' : '' ?>>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8l3-5h12l3 5v13H3zM3 8h18M9 12h6M12 3v5"/></svg>
+          Orders
+        </a>
         <?php endif; ?>
         <a class="<?= $sidebarClass('approvals') ?>" href="<?= $sidebarViewBase ?>/overview/index.php#dot63-approval-count" data-approvals <?= $sidebarCurrentPage === 'approvals' ? 'aria-current="location"' : '' ?>>
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
