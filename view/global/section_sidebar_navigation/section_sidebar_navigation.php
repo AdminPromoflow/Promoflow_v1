@@ -5,10 +5,9 @@ $sidebarViewBase = htmlspecialchars(($promoflowBase ?? '../..') . '/view', ENT_Q
 $sidebarCssFile = __DIR__ . '/section_sidebar_navigation.css';
 $sidebarJsFile = __DIR__ . '/section_sidebar_navigation.js';
 $sidebarCurrentPage = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? ''));
-if (in_array($sidebarCurrentPage, ['manufacturer_orders', 'order_W3P', 'order_lanyards4you'], true)) {
-    $sidebarCurrentPage = 'orders';
-}
+if ($sidebarCurrentPage === 'manufacturer_orders') $sidebarCurrentPage = 'orders';
 if ($sidebarCurrentPage === 'preview_porduct') $sidebarCurrentPage = 'approvals';
+$sidebarOtherPlatform = in_array($sidebarCurrentPage, ['order_W3P', 'order_lanyards4you'], true);
 $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string {
     return 'sidebar-left-menu-item' . ($sidebarCurrentPage === $page ? ' is-active' : '');
 };
@@ -18,6 +17,7 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
 
 <button id="sidebar-open" class="sidebar-open is-hidden" type="button" aria-label="Open navigation" aria-controls="dashboard-sidebar" aria-expanded="true">
   <img src="<?= $sidebarViewBase ?>/global/section_sidebar_navigation/img/menu.png" alt="">
+  Menu
 </button>
 
 <aside id="dashboard-sidebar" class="section-sidebar-navigation side-open" aria-label="Dashboard navigation">
@@ -80,30 +80,47 @@ $sidebarClass = static function (string $page) use ($sidebarCurrentPage): string
           <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
           Messages
         </a>
+        <a class="<?= $sidebarClass('user_manager') ?>" id="open_user_manager" href="<?= $sidebarViewBase ?>/user_manager/index.php" <?= $sidebarCurrentPage === 'user_manager' ? 'aria-current="page"' : '' ?>>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5v1"/></svg>
+          User Manager
+        </a>
       </div>
     </details>
 
-    <button class="sidebar-left-menu-item" type="button" data-sidebar-placeholder="Amazon" aria-haspopup="dialog">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Zm3 2V7a4 4 0 1 1 8 0v3M8 15q4 4 8 0"/></svg>
-      Amazon
-    </button>
-    <button class="sidebar-left-menu-item" type="button" data-sidebar-placeholder="Hello Triprit" aria-haspopup="dialog">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zm11-2h1"/></svg>
-      Hello Triprit
-    </button>
-    <button class="sidebar-left-menu-item" type="button" data-sidebar-placeholder="W3P" aria-haspopup="dialog">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
-      W3P
-    </button>
+    <details class="sidebar-platform" <?= $sidebarOtherPlatform ? 'open' : '' ?>>
+      <summary class="sidebar-left-menu-item">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+        Other platforms
+        <svg class="sidebar-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="sidebar-submenu">
+        <a class="<?= $sidebarClass('order_W3P') ?>" href="<?= $sidebarViewBase ?>/order_W3P/index.php" <?= $sidebarCurrentPage === 'order_W3P' ? 'aria-current="page"' : '' ?>>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zm11-2h1"/></svg>
+          W3P
+        </a>
+        <?php if ($sidebarIsAdmin): ?>
+        <a class="<?= $sidebarClass('order_lanyards4you') ?>" href="<?= $sidebarViewBase ?>/order_lanyards4you/index.php" <?= $sidebarCurrentPage === 'order_lanyards4you' ? 'aria-current="page"' : '' ?>>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3l5 11h4l5-11M9 3l3 7 3-7M12 14v3M8 17h8v5H8z"/></svg>
+          Lanyards4You
+        </a>
+        <?php endif; ?>
+        <?php foreach (['Amazon', 'eBay', 'Hello Print', 'Ullman Sails'] as $platform): ?>
+        <button class="sidebar-left-menu-item" type="button" data-sidebar-placeholder="<?= $platform ?>" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <?= $platform ?>
+        </button>
+        <?php endforeach; ?>
+      </div>
+    </details>
 
     <div class="sidebar-tools">
-      <a class="<?= $sidebarClass('user_manager') ?>" id="open_user_manager" href="<?= $sidebarViewBase ?>/user_manager/index.php" <?= $sidebarCurrentPage === 'user_manager' ? 'aria-current="page"' : '' ?>>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5v1"/></svg>
-        User Manager
-      </a>
       <button class="sidebar-left-menu-item" type="button" data-clear-cache title="Actualiza los archivos y datos de esta página sin cerrar sesión.">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>
         Limpiar caché
+      </button>
+      <button class="sidebar-left-menu-item" type="button" data-logout>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6m4-13 5 5-5 5M8 12h11"/></svg>
+        Logout
       </button>
     </div>
   </nav>

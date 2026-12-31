@@ -6,8 +6,17 @@ class SideNavigation {
 
     if (!this.sidebar || !this.btnOpen || !this.btnClose) return;
 
-    this.btnOpen.addEventListener("click", () => this.open());
-    this.btnClose.addEventListener("click", () => this.close());
+    this.btnOpen.addEventListener("click", () => {
+      this.open();
+      this.btnClose.focus({ preventScroll: true });
+    });
+    this.btnClose.addEventListener("click", () => {
+      this.close();
+      this.btnOpen.focus({ preventScroll: true });
+    });
+    this.sidebar.addEventListener("keydown", event => {
+      if (event.key === "Escape") this.btnClose.click();
+    });
 
     const compact = matchMedia("(max-width: 900px)");
     if (compact.matches) this.close();
@@ -42,6 +51,13 @@ class SideNavigation {
         if (compact.matches && location.hash === approvals.hash) this.close();
       });
       updateLocation();
+    }
+
+    const active = this.sidebar.querySelector("[aria-current]");
+    const nav = this.sidebar.querySelector(".sidebar-left-menu");
+    if (active && nav) {
+      const offset = active.getBoundingClientRect().bottom - nav.getBoundingClientRect().bottom;
+      if (offset > 0) nav.scrollTop += offset;
     }
   }
 

@@ -3,18 +3,16 @@ const promoFlowRoot = new URL('../../../', document.currentScript.src);
 class Menu {
   constructor() {
     this.toggle = document.getElementById("toggle-menu");
-    this.logoutLi = document.getElementById("logout");
-    this.logoutLink = this.logoutLi ? this.logoutLi.querySelector("a") : null;
 
     // A bookmarked dashboard must return to login when its session has expired.
     this.checkSession();
 
-    if (this.logoutLink) {
-      this.logoutLink.addEventListener("click", (e) => {
+    document.querySelectorAll("#logout a, [data-logout]").forEach(button => {
+      button.addEventListener("click", (e) => {
         e.preventDefault();
         this.logout();
       });
-    }
+    });
   }
 
   // check if the session is active
