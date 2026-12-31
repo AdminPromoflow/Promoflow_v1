@@ -7,7 +7,7 @@
       <h1>Operations Dashboard</h1>
       <ul class="overview-platforms" aria-label="Platforms">
         <li>
-          <a class="overview-platform is-active" href="#dot63-sections" aria-controls="dot63-sections">
+          <a class="overview-platform is-active" href="#dot63-sections" aria-current="true" aria-controls="dot63-sections">
             <strong>DOC 63</strong>
             <span>Active</span>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>

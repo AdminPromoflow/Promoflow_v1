@@ -23,7 +23,6 @@ class SectionOverview {
     // The dashboard and the sidebar share the same approvals deep link.
     const updateView = () => {
       const selected = location.hash === link.hash;
-      sections.classList.toggle("has-approvals", selected);
       approvals.hidden = !selected;
       if (selected) {
         link.setAttribute("aria-current", "location");

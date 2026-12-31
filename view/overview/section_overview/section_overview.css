@@ -105,8 +105,6 @@
   scroll-margin-top: 18px;
 }
 
-.overview-sections:not(:target):not(.has-approvals){ display: none; }
-
 .overview-section{
   display: grid;
   grid-template-columns: 1fr auto;
